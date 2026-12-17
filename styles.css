@@ -110,8 +110,11 @@ strong { color: var(--strong); font-family: var(--serif); font-weight: 600; }
 [data-theme="dark"] .logo-image--dark { display: block; }
 
 .visitor-map-section { margin-top: 42px; }
-.visitor-map { min-height: 210px; display: flex; justify-content: center; align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.visitor-map iframe, .visitor-map img { display: block; width: 100%; max-width: 100%; border: 0; }
+.visitor-map { position: relative; width: min(100%, 420px); aspect-ratio: 2 / 1; margin-inline: auto; overflow: hidden; border-radius: 6px; background: #333; }
+/* Scale the background and its coordinate-based markers as one 420 x 210 canvas. */
+.visitor-map-canvas { position: absolute; top: 0; left: 0; width: 420px; height: 210px; transform: scale(var(--visitor-map-scale, 1)); transform-origin: top left; }
+.visitor-map-canvas > span { position: relative; margin-right: 0 !important; }
+.visitor-map-canvas img { display: block; max-width: none; border: 0; }
 .page-footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 45px; padding: 22px max(18px, calc((100% - 820px)/2)); border-top: 1px solid var(--line); color: var(--quiet-text); font-size: 12px; }
 .page-footer p { margin: 0; }
 .page-footer a { border: 0; }
